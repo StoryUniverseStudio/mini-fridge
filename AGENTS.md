@@ -16,7 +16,7 @@ An assembly of separate objects that follow one control object. The pieces come 
 
 - **Origin:** the **Mini fridge** empty is under the middle of the fridge, at floor level. The front faces -Y.
 - **Collections:** `Mini fridge`. Ready-made versions are named after themselves, such as `Mini fridge open`. The empty inside is always `Mini fridge`.
-- **Doors turn** with `Mini fridge, door pivot` and `Mini fridge, ice box door pivot`, also in ready-made versions. Opening is minus Z when hinged on the left, and plus Z on the right.
+- **Doors turn** with `Mini fridge, door pivot` and `Mini fridge, ice box door pivot`, also in ready-made versions. Opening is minus Z when hinged on the left, and plus Z on the right. In ready-made versions, their `motion` property gives the limits.
 - **Pieces:** `Mini fridge, <part>`, such as `Mini fridge, door` and `Mini fridge, shelf 1`.
 
 ## Known traps

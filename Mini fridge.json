@@ -14,43 +14,21 @@
       "about": "With the door, and the coil on the back"
     },
     {"name": "Height", "as": "H", "default": 0.641, "min": 0.49, "max": 0.9, "unit": "m"},
-    {"name": "Hinge side", "as": "B", "default": 0, "min": 0, "max": 1, "about": "0 has its hinges on the left, 1 on the right"},
-    {"name": "Door open", "as": "Q", "default": 0.0, "min": 0, "max": 2.617994, "unit": "rad"},
-    {
-      "name": "Ice box door open",
-      "as": "P",
-      "default": 0.0,
-      "min": 0,
-      "max": 1.396263,
-      "unit": "rad",
-      "about": "Only when the big door is open far enough"
-    },
-    {"name": "Can dispenser", "as": "C", "default": 1, "min": 0, "max": 1, "about": "A slot for cans in the door. 0 has wide racks"},
+    {"name": "Hinge side", "as": "B", "default": 0, "min": 0, "max": 1, "choices": [{"value": 0, "name": "Left"}, {"value": 1, "name": "Right"}]},
+    {"name": "Door open", "as": "Q", "default": 0.0, "min": 0, "max": 2.617994, "unit": "rad", "motion": true},
+    {"name": "Ice box door open", "as": "P", "default": 0.0, "min": 0, "max": 1.396263, "unit": "rad", "about": "Only when the big door is open far enough", "motion": true},
+    {"name": "Can dispenser", "as": "C", "default": 1, "min": 0, "max": 1, "about": "A slot for cans in the door. Without it, the door has wide racks", "on_off": true},
     {"name": "Shelves", "as": "N", "default": 2, "min": 0, "max": 2},
     {"name": "Shelf 1 position", "as": "K1", "default": 1, "min": 1, "max": 9, "about": "Counted from the bottom"},
     {"name": "Shelf 2 position", "as": "K2", "default": 4, "min": 1, "max": 9, "about": "Counted from the bottom"},
-    {"name": "Coil on the back", "as": "J", "default": 1, "min": 0, "max": 1, "about": "0 has a flat back"},
-    {
-      "name": "Power cord",
-      "as": "E",
-      "default": 1,
-      "min": 0,
-      "max": 2,
-      "about": "0 none, 1 lying on the floor, 2 plugged into a wall socket"
-    },
+    {"name": "Coil on the back", "as": "J", "default": 1, "min": 0, "max": 1, "about": "Off has a flat back", "on_off": true},
+    {"name": "Power cord", "as": "E", "default": 1, "min": 0, "max": 2, "about": "Plugged in goes to a wall socket", "choices": [{"value": 0, "name": "None"}, {"value": 1, "name": "On the floor"}, {"value": 2, "name": "Plugged in"}]},
     {"name": "Cord reach", "as": "M", "default": 0.5, "min": 0.25, "max": 1.5, "unit": "m", "about": "Sideways to the plug"},
     {"name": "Wall", "as": "V", "default": 0.09, "min": 0.07, "max": 0.6, "unit": "m", "about": "From the back of the cabinet to the wall"},
     {"name": "Socket height", "as": "U", "default": 0.35, "min": 0.2, "max": 1.2, "unit": "m"},
     {"name": "Frost", "as": "I", "default": 0.6, "min": 0, "max": 1, "unit": "share", "about": "On the ice box"},
     {"name": "Cold control", "as": "G", "default": 0.6, "min": 0, "max": 1, "unit": "share"},
-    {
-      "name": "Colour",
-      "as": "F",
-      "default": 0,
-      "min": 0,
-      "max": 3,
-      "about": "0 black, 1 white, 2 black with a silver door, 3 brown with a woodgrain door"
-    },
+    {"name": "Colour", "as": "F", "default": 0, "min": 0, "max": 3, "choices": [{"value": 0, "name": "Black"}, {"value": 1, "name": "White"}, {"value": 2, "name": "Black with a silver door"}, {"value": 3, "name": "Brown with a woodgrain door"}]},
     {"name": "Wear", "as": "A", "default": 0.3, "min": 0, "max": 1, "unit": "share", "about": "Knocks and rubbed edges"}
   ],
   "worked_out": {
@@ -69,6 +47,21 @@
     "IX": "=(IW/2-0.019)*HS",
     "IY": "=CF+CD-0.045-0.012-ID-0.0095",
     "IA": "=min(P, max(0, Q*1.6-1.4))"
+  },
+  "uses": {
+    "compressor": "github:StoryUniverseStudio/compressor",
+    "door-seal": "github:StoryUniverseStudio/door-seal",
+    "fridge-body": "github:StoryUniverseStudio/fridge-body",
+    "frost": "github:StoryUniverseStudio/frost",
+    "laminate": "github:StoryUniverseStudio/laminate",
+    "metal-bar": "github:StoryUniverseStudio/metal-bar",
+    "metal-fastener": "github:StoryUniverseStudio/metal-fastener",
+    "metal-sheet": "github:StoryUniverseStudio/metal-sheet",
+    "plastic": "github:StoryUniverseStudio/plastic",
+    "powder-coat": "github:StoryUniverseStudio/powder-coat",
+    "power-cord": "github:StoryUniverseStudio/power-cord",
+    "wire-shelf": "github:StoryUniverseStudio/wire-shelf",
+    "zinc-plated-steel": "github:StoryUniverseStudio/zinc-plated-steel"
   },
   "parts": {
     "Fridge body": "fridge-body/Fridge body",

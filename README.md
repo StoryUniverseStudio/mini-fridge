@@ -36,20 +36,20 @@ Open `Mini fridge.blend`, select the **Mini fridge** empty and change its custom
 | Setting | What it does | Range |
 |---|---|---|
 | Width, Depth, Height | The size | 0.42 to 0.60 m, 0.47 to 0.65 m, 0.49 to 0.90 m |
-| Hinge side | 0 left, 1 right | 0 or 1 |
+| Hinge side | Which side the doors are hinged on | 0 left, 1 right |
 | Door open | How far | 0 to 150° |
 | Ice box door open | Only when the big door is open far enough | 0 to 80° |
-| Can dispenser | 1 has a slot for cans in the door, 0 has wide racks | 0 or 1 |
+| Can dispenser | A slot for cans in the door. Without it, the door has wide racks | 0 off, 1 on |
 | Shelves | How many | 0 to 2 |
 | Shelf 1 position, Shelf 2 position | Which ledge, counted from the bottom | 1 to 9 |
-| Coil on the back | 0 has a flat back | 0 or 1 |
-| Power cord | 0 none, 1 on the floor, 2 plugged into a wall | 0 to 2 |
+| Coil on the back | Off has a flat back | 0 off, 1 on |
+| Power cord | Plugged in goes to a wall socket | 0 none, 1 on the floor, 2 plugged in |
 | Cord reach | Sideways to the plug | 0.25 to 1.5 m |
 | Wall | From the back of the cabinet to the wall | 0.07 to 0.60 m |
 | Socket height | Above the floor | 0.20 to 1.2 m |
 | Frost | On the ice box | 0 to 1 |
 | Cold control | Where the dial is turned to | 0 to 1 |
-| Colour | 0 black, 1 white, 2 silver door, 3 woodgrain door | 0 to 3 |
+| Colour | The case and door | 0 black, 1 white, 2 black with a silver door, 3 brown with a woodgrain door |
 | Wear | Knocks and rubbed edges | 0 to 1 |
 
 - **The number of ledges** depends on the height, and shelves stop at the highest one.
@@ -130,6 +130,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.1.0:** the recipe says where each part comes from. The tooltip of a setting with a fixed set of choices now lists them. Ready-made versions built from it record how far each moving part can go. It looks and works the same as before
 - **2.0.0:** now built from a recipe, `Mini fridge.json`, instead of its own scripts. The ready-made files are no longer stored here, because the recipe can build them. The adjustable fridge looks and works the same. The old files and scripts are in version 1.1.0
 - **1.1.0:** links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
 - **1.0.0:** first version

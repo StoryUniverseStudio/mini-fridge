@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.4.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.6.0/asset.schema.json",
   "schema": 1,
   "name": "mini-fridge",
   "title": "Mini fridge",
   "description": "An adjustable mini-fridge for Blender, of the kind found in college rooms, with doors that open, an ice box that frosts up, and a full back.",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/mini-fridge",
@@ -28,7 +28,7 @@
       "StoryUniverseStudio/zinc-plated-steel": "1.0.0"
     },
     "build": {
-      "StoryUniverseStudio/asset-format": "1.4.0",
+      "StoryUniverseStudio/asset-format": "1.6.1",
       "StoryUniverseStudio/compressor": "1.0.0",
       "StoryUniverseStudio/door-seal": "1.0.0",
       "StoryUniverseStudio/fridge-body": "1.0.0",
@@ -69,7 +69,8 @@
             "default": 0,
             "min": 0,
             "max": 1,
-            "description": "0 has its hinges on the left, 1 on the right"
+            "choices": ["Left", "Right"],
+            "description": "0 Left, 1 Right"
           },
           {"name": "Door open", "type": "number", "unit": "rad", "default": 0.0, "min": 0.0, "max": 2.61799},
           {
@@ -87,19 +88,29 @@
             "default": 1,
             "min": 0,
             "max": 1,
-            "description": "A slot for cans in the door. 0 has wide racks"
+            "choices": ["Off", "On"],
+            "description": "A slot for cans in the door. Without it, the door has wide racks. 0 off, 1 on"
           },
           {"name": "Shelves", "type": "integer", "default": 2, "min": 0, "max": 2},
           {"name": "Shelf 1 position", "type": "integer", "default": 1, "min": 1, "max": 9, "description": "Counted from the bottom"},
           {"name": "Shelf 2 position", "type": "integer", "default": 4, "min": 1, "max": 9, "description": "Counted from the bottom"},
-          {"name": "Coil on the back", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 has a flat back"},
+          {
+            "name": "Coil on the back",
+            "type": "integer",
+            "default": 1,
+            "min": 0,
+            "max": 1,
+            "choices": ["Off", "On"],
+            "description": "Off has a flat back. 0 off, 1 on"
+          },
           {
             "name": "Power cord",
             "type": "integer",
             "default": 1,
             "min": 0,
             "max": 2,
-            "description": "0 none, 1 lying on the floor, 2 plugged into a wall socket"
+            "choices": ["None", "On the floor", "Plugged in"],
+            "description": "Plugged in goes to a wall socket. 0 None, 1 On the floor, 2 Plugged in"
           },
           {
             "name": "Cord reach",
@@ -128,7 +139,8 @@
             "default": 0,
             "min": 0,
             "max": 3,
-            "description": "0 black, 1 white, 2 black with a silver door, 3 brown with a woodgrain door"
+            "choices": ["Black", "White", "Black with a silver door", "Brown with a woodgrain door"],
+            "description": "0 Black, 1 White, 2 Black with a silver door, 3 Brown with a woodgrain door"
           },
           {
             "name": "Wear",
