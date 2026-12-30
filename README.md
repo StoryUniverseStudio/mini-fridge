@@ -13,7 +13,7 @@ An adjustable mini-fridge for Blender, of the kind found in college rooms, with 
 
 ## Quick start
 
-The materials come from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
+The parts and materials come from other repositories, so those folders have to sit beside this one. This gets everything, at the right versions:
 
 ```
 git clone https://github.com/StoryUniverseStudio/asset-format
@@ -121,4 +121,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
 - **1.0.0:** first version

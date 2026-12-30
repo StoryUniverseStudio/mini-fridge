@@ -50,8 +50,11 @@ class Place:   # where a piece goes. `live` keeps the sizes adjustable
 def frame(x, y, at): x, y = Vector(x), Vector(y); return Place(Matrix((x, y, x.cross(y))).transposed().to_4x4(), at)   # with the piece's own X and Y pointing these ways
 
 
+SHOWN = Live(1, 'VIS')   # every assembly has this control, so that whatever links to it can hide it
 def add_controls(o):
+    control('Shown', 'VIS', 1, 0, 1, 'NONE', '0 hides all of it')
     for name, (letter, value, lo, hi, kind, tip) in CONTROLS.items(): o[name] = value; o.id_properties_ui(name).update(min=lo, max=hi, soft_min=lo, soft_max=hi, description=tip, default=value, **({'subtype': kind} if isinstance(value, float) else {}))
+    library_overridable(o)
 
 
 def drive(owner, path, index, v, root):   # ties one number to the control object
@@ -76,3 +79,51 @@ def add_workings(o, root):
     WORKINGS[:] = [o]
     for name, v in WORKED.items(): o[name] = float(v.value)
     for name, v in WORKED.items(): drive(o, f'["{name}"]', -1, v, root)
+
+def library_overridable(o): [o.property_overridable_library_set(f'["{name}"]', True) for name in CONTROLS]   # so that changes made where this is linked are kept when saving
+
+
+# Ready-made shapes that already exist, here or in a part's repository, are linked and not stored again
+POOL = {}   # file: its meshes. Emptied when this file is loaded again, before each build
+def pool(path):
+    import bpy, os
+    if path not in POOL:
+        POOL[path] = []
+        if os.path.exists(path):
+            with bpy.data.libraries.load(path, link=True) as (a, b): b.meshes = list(a.meshes)
+            POOL[path] = [m for m in b.meshes if m]
+    return POOL[path]
+
+
+def values(a):   # every number of one attribute, or None for a kind that doesn't matter here
+    import numpy as np
+    key, n, kind = {'FLOAT': ('value', 1, 'f'), 'FLOAT_VECTOR': ('vector', 3, 'f'), 'FLOAT2': ('vector', 2, 'f'), 'INT': ('value', 1, 'i'), 'BOOLEAN': ('value', 1, '?')}.get(a.data_type, (None, 0, 'f'))
+    if not key: return None
+    v = np.empty(len(a.data) * n, kind); a.data.foreach_get(key, v); return v
+
+
+def twin(me, paths):   # an existing mesh with the same shape and surface, and the materials this one has in its slots
+    import numpy as np
+    for t in [t for p in paths for t in pool(p)]:
+        if (len(t.vertices), len(t.polygons), len(t.loops)) != (len(me.vertices), len(me.polygons), len(me.loops)): continue
+        skip = {'material_index', 'custom_normal'}; A, B = ({a.name: a for a in m.attributes if a.name not in skip} for m in (me, t))
+        if set(A) != set(B) or any(A[k].domain != B[k].domain for k in A): continue
+        if not all(x is None or y is not None and len(x) == len(y) and np.allclose(x.astype('f'), y.astype('f'), atol=1e-5, rtol=0) for x, y in ((values(A[k]), values(B[k])) for k in sorted(A, key=lambda k: k != 'position'))): continue
+        i, j = (np.empty(len(m.polygons), 'i') for m in (me, t)); me.polygons.foreach_get('material_index', i); t.polygons.foreach_get('material_index', j); mats = []
+        for s in range(len(t.materials)):
+            mine = np.unique(i[j == s])
+            if len(mine) > 1: break
+            mats.append(me.materials[int(mine[0])] if len(mine) else t.materials[s])
+        else: return t, mats
+    return None
+
+
+def wear_mesh(o, me, mats):   # gives an object a mesh. Its materials stay with the object if the mesh has other ones
+    o.data = me
+    for slot, m in zip(o.material_slots, mats or ()):
+        if slot.material != m: slot.link = 'OBJECT'; slot.material = m
+
+
+def drop_unused():   # what was only loaded to compare with
+    import bpy
+    bpy.data.orphans_purge(do_recursive=True); [bpy.data.libraries.remove(x) for x in list(bpy.data.libraries) if not x.users_id]

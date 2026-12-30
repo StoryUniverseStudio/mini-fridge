@@ -40,10 +40,10 @@ def materials(level):   # linked, so the pictures are only stored once
 SHAPES = {}   # the curves that turned pieces follow
 def groups(mats):
     got = {}
-    for path, names in model.GROUPS.items(): got |= load(path, 'node_groups', names, False)
-    SHAPES.clear(); [SHAPES.update(load(path, 'objects', names, False)) for path, names in model.OUTLINES.items()]; [o.asset_clear() for o in SHAPES.values() if o.asset_data]
+    for path, names in model.GROUPS.items(): got |= load(path, 'node_groups', names, True)
+    SHAPES.clear(); [SHAPES.update(load(path, 'objects', names, True)) for path, names in model.OUTLINES.items()]
     got |= {o.name: o for o in model.own_groups(got, mats)}
-    [g.asset_clear() for g in got.values() if g.asset_data]; return got
+    return got
 
 
 def modifier(o, group, **k):
@@ -79,7 +79,7 @@ def assemble(s, level, m, g, adjustable=False):
         modifier(o, g[p['group']], **k, **{a: m[b] for a, b in p['mat'].items()})
         [modifier(o, g[e], **w) for e, w in p.get('then', ())]
         if cutter: o.hide_render = True; o.display_type = 'WIRE'; o.hide_set(True)
-        elif adjustable and isinstance(p.get('show'), live.Live): [live.drive(o, a, -1, 1 - p['show'], mid) for a in ('hide_render', 'hide_viewport')]
+        elif adjustable: [live.drive(o, a, -1, 1 - p.get('show', 1) * live.SHOWN, mid) for a in ('hide_render', 'hide_viewport')]
         shared[o.name] = None if p.get('cut') else (p['group'], str(sorted(k.items(), key=lambda a: a[0])), str(p['mat']))
     for p in todo:
         o = bpy.data.objects[f'{NAME}, {p["name"]}']
@@ -100,6 +100,12 @@ def bake(o):   # swaps an object for the mesh its modifiers make
 def save(name): bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, name + '.blend'), compress=True, relative_remap=True)
 
 
+def reuse(me, group, level, title):   # links to the same shape if a part's repository or an earlier file here has it
+    files = [os.path.join(OUT, f'{x} - {level}.blend') for x in list(READY)[:list(READY).index(title)]] + [os.path.join(BESIDE, f'{path} - {level}.blend') for path, names in model.GROUPS.items() if group in names]; got = live.twin(me, files)
+    if not got: return me, None
+    bpy.data.meshes.remove(me); return got
+
+
 def tidy(): [bpy.data.materials.remove(x) for x in list(bpy.data.materials) if not x.library]
 
 
@@ -114,9 +120,9 @@ for level in [v for v in ('Hero', 'Standard', 'Background') if v in wanted]:   #
         start(k); s = fresh(); mats = materials(level); col, shared = assemble(s, level, mats, groups(mats)); col.name = title; bpy.context.view_layer.update(); made = {}; swaps = []
         for o in [o for o in col.objects if o.type == 'MESH' and o.display_type != 'WIRE']:   # identical pieces share one mesh
             same = shared[o.name] or o.name
-            if same not in made: made[same] = bake(o)
+            if same not in made: made[same] = reuse(bake(o), o.modifiers[0].node_group.name, level, title)
             swaps.append((o, made[same]))
-        for o, me in swaps: old = o.data; o.modifiers.clear(); o.data = me; bpy.data.meshes.remove(old) if not old.users else None
+        for o, (me, own) in swaps: old = o.data; o.modifiers.clear(); live.wear_mesh(o, me, own); bpy.data.meshes.remove(old) if not old.users else None
         [bpy.data.objects.remove(o) for o in [o for o in col.objects if o.type == 'MESH' and o.display_type == 'WIRE']]
         for x in [x for x in bpy.data.node_groups if not x.library]: bpy.data.node_groups.remove(x)
-        tidy(); bpy.data.orphans_purge(do_recursive=True); col.asset_mark(); mesh = [o for o in col.objects if o.type == 'MESH']; print('BUILT', level, title, '|', len(mesh), 'pieces,', len({o.data.name for o in mesh}), 'different shapes,', sum(len(d.polygons) for d in {o.data for o in mesh}), 'faces stored'); save(f'{title} - {level}')
+        tidy(); live.drop_unused(); col.asset_mark(); mesh = [o for o in col.objects if o.type == 'MESH']; print('BUILT', level, title, '|', len(mesh), 'pieces,', len({o.data.name for o in mesh}), 'different shapes,', len({o.data for o in mesh if not o.data.library}), 'of them stored here'); save(f'{title} - {level}')
