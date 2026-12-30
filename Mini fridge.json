@@ -1,0 +1,710 @@
+{
+  "recipe": 1,
+  "name": "Mini fridge",
+  "size": 0.3,
+  "controls": [
+    {"name": "Width", "as": "W", "default": 0.473, "min": 0.42, "max": 0.6, "unit": "m"},
+    {
+      "name": "Depth",
+      "as": "D",
+      "default": 0.498,
+      "min": 0.47,
+      "max": 0.65,
+      "unit": "m",
+      "about": "With the door, and the coil on the back"
+    },
+    {"name": "Height", "as": "H", "default": 0.641, "min": 0.49, "max": 0.9, "unit": "m"},
+    {"name": "Hinge side", "as": "B", "default": 0, "min": 0, "max": 1, "about": "0 has its hinges on the left, 1 on the right"},
+    {"name": "Door open", "as": "Q", "default": 0.0, "min": 0, "max": 2.617994, "unit": "rad"},
+    {
+      "name": "Ice box door open",
+      "as": "P",
+      "default": 0.0,
+      "min": 0,
+      "max": 1.396263,
+      "unit": "rad",
+      "about": "Only when the big door is open far enough"
+    },
+    {"name": "Can dispenser", "as": "C", "default": 1, "min": 0, "max": 1, "about": "A slot for cans in the door. 0 has wide racks"},
+    {"name": "Shelves", "as": "N", "default": 2, "min": 0, "max": 2},
+    {"name": "Shelf 1 position", "as": "K1", "default": 1, "min": 1, "max": 9, "about": "Counted from the bottom"},
+    {"name": "Shelf 2 position", "as": "K2", "default": 4, "min": 1, "max": 9, "about": "Counted from the bottom"},
+    {"name": "Coil on the back", "as": "J", "default": 1, "min": 0, "max": 1, "about": "0 has a flat back"},
+    {
+      "name": "Power cord",
+      "as": "E",
+      "default": 1,
+      "min": 0,
+      "max": 2,
+      "about": "0 none, 1 lying on the floor, 2 plugged into a wall socket"
+    },
+    {"name": "Cord reach", "as": "M", "default": 0.5, "min": 0.25, "max": 1.5, "unit": "m", "about": "Sideways to the plug"},
+    {"name": "Wall", "as": "V", "default": 0.09, "min": 0.07, "max": 0.6, "unit": "m", "about": "From the back of the cabinet to the wall"},
+    {"name": "Socket height", "as": "U", "default": 0.35, "min": 0.2, "max": 1.2, "unit": "m"},
+    {"name": "Frost", "as": "I", "default": 0.6, "min": 0, "max": 1, "unit": "share", "about": "On the ice box"},
+    {"name": "Cold control", "as": "G", "default": 0.6, "min": 0, "max": 1, "unit": "share"},
+    {
+      "name": "Colour",
+      "as": "F",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "about": "0 black, 1 white, 2 black with a silver door, 3 brown with a woodgrain door"
+    },
+    {"name": "Wear", "as": "A", "default": 0.3, "min": 0, "max": 1, "unit": "share", "about": "Knocks and rubbed edges"}
+  ],
+  "worked_out": {
+    "CF": "=0.043-D/2",
+    "CD": "=D-0.032-0.01-0.001-(0.002 if J<1 else 0.028)",
+    "CH": "=H-0.014",
+    "RY": "=CF+CD",
+    "IH": "=min(0.105, CH*0.167)",
+    "TZ": "=CH-0.04-0.038-IH",
+    "LN": "=max(0, floor((TZ-0.08-0.225)/0.045+0.5+0.5))",
+    "HS": "=-1 if B<1 else 1",
+    "PX": "=(W/2-0.012)*HS",
+    "PY": "=CF-0.01-0.016",
+    "IW": "=W-0.08",
+    "ID": "=min(0.27, CD-0.155)",
+    "IX": "=(IW/2-0.019)*HS",
+    "IY": "=CF+CD-0.045-0.012-ID-0.0095",
+    "IA": "=min(P, max(0, Q*1.6-1.4))"
+  },
+  "parts": {
+    "Fridge body": "fridge-body/Fridge body",
+    "Door seal": "door-seal/Door seal",
+    "Wire shelf": "wire-shelf/Wire shelf",
+    "Metal sheet": "metal-sheet/Metal sheet",
+    "Metal fastener": "metal-fastener/Metal fastener",
+    "Compressor": "compressor/Compressor",
+    "Metal bar": "metal-bar/Metal bar",
+    "Power cord": "power-cord/Power cord"
+  },
+  "materials": {
+    "Black textured powder coat": "powder-coat/Powder coat",
+    "White powder coat": "powder-coat/Powder coat",
+    "Brown powder coat": "powder-coat/Powder coat",
+    "Black powder coat": "powder-coat/Powder coat",
+    "Silver powder coat": "powder-coat/Powder coat",
+    "Brown oak laminate": "laminate/Laminate",
+    "Black textured plastic": "plastic/Plastic",
+    "White plastic": "plastic/Plastic",
+    "White textured plastic": "plastic/Plastic",
+    "Zinc-plated steel": "zinc-plated-steel/Zinc-plated steel",
+    "Frost": "frost/Frost",
+    "Black soft plastic": "plastic/Plastic",
+    "White soft plastic": "plastic/Plastic"
+  },
+  "places": [
+    {"name": "door pivot", "at": ["=PX", "=PY", 0], "turn": [0, 0, "=Q*HS"]},
+    {"name": "ice box door pivot", "at": ["=IX", "=IY", 0], "turn": [0, 0, "=IA*HS"]}
+  ],
+  "pieces": [
+    {
+      "name": "cabinet",
+      "at": [0, "=CF", 0.014],
+      "part": "Fridge body",
+      "settings": {
+        "Width": "=W",
+        "Depth": "=CD",
+        "Height": "=CH",
+        "Can dispenser": "=C",
+        "Right": "=B",
+        "First ledge": 0.225,
+        "Ledges": "=LN",
+        "Ice box height": "=IH",
+        "Ice box depth": "=ID",
+        "Frost": "=I",
+        "Dial": "=G",
+        "Edge wear": "=A"
+      },
+      "materials": {
+        "Case": {"choose": "=F", "from": ["Black textured powder coat", "White powder coat", "Black textured powder coat", "Brown powder coat"]},
+        "Door face": {"choose": "=F", "from": ["Black powder coat", "White powder coat", "Silver powder coat", "Brown oak laminate"]},
+        "Trim": {"choose": "=F", "from": ["Black textured plastic", "White plastic", "Black textured plastic", "Black textured plastic"]},
+        "Liner": "White textured plastic",
+        "Metal": "Zinc-plated steel",
+        "Ice": "Frost"
+      }
+    },
+    {
+      "name": "ice box",
+      "at": [0, "=CF", 0.014],
+      "part": "Fridge body",
+      "settings": {
+        "Part": "Ice box",
+        "Width": "=W",
+        "Depth": "=CD",
+        "Height": "=CH",
+        "Can dispenser": "=C",
+        "Right": "=B",
+        "First ledge": 0.225,
+        "Ledges": "=LN",
+        "Ice box height": "=IH",
+        "Ice box depth": "=ID",
+        "Frost": "=I",
+        "Dial": "=G",
+        "Seed": 2,
+        "Edge wear": "=A"
+      },
+      "materials": {
+        "Case": {"choose": "=F", "from": ["Black textured powder coat", "White powder coat", "Black textured powder coat", "Brown powder coat"]},
+        "Door face": {"choose": "=F", "from": ["Black powder coat", "White powder coat", "Silver powder coat", "Brown oak laminate"]},
+        "Trim": {"choose": "=F", "from": ["Black textured plastic", "White plastic", "Black textured plastic", "Black textured plastic"]},
+        "Liner": "White textured plastic",
+        "Metal": "Zinc-plated steel",
+        "Ice": "Frost"
+      }
+    },
+    {
+      "name": "drip tray",
+      "at": [0, "=CF", 0.014],
+      "part": "Fridge body",
+      "settings": {
+        "Part": "Drip tray",
+        "Width": "=W",
+        "Depth": "=CD",
+        "Height": "=CH",
+        "Can dispenser": "=C",
+        "Right": "=B",
+        "First ledge": 0.225,
+        "Ledges": "=LN",
+        "Ice box height": "=IH",
+        "Ice box depth": "=ID",
+        "Frost": "=I",
+        "Dial": "=G",
+        "Seed": 3,
+        "Edge wear": "=A"
+      },
+      "materials": {
+        "Case": {"choose": "=F", "from": ["Black textured powder coat", "White powder coat", "Black textured powder coat", "Brown powder coat"]},
+        "Door face": {"choose": "=F", "from": ["Black powder coat", "White powder coat", "Silver powder coat", "Brown oak laminate"]},
+        "Trim": {"choose": "=F", "from": ["Black textured plastic", "White plastic", "Black textured plastic", "Black textured plastic"]},
+        "Liner": "White textured plastic",
+        "Metal": "Zinc-plated steel",
+        "Ice": "Frost"
+      }
+    },
+    {
+      "name": "cold control",
+      "at": [0, "=CF", 0.014],
+      "part": "Fridge body",
+      "settings": {
+        "Part": "Cold control",
+        "Width": "=W",
+        "Depth": "=CD",
+        "Height": "=CH",
+        "Can dispenser": "=C",
+        "Right": "=B",
+        "First ledge": 0.225,
+        "Ledges": "=LN",
+        "Ice box height": "=IH",
+        "Ice box depth": "=ID",
+        "Frost": "=I",
+        "Dial": "=G",
+        "Seed": 4,
+        "Edge wear": "=A"
+      },
+      "materials": {
+        "Case": {"choose": "=F", "from": ["Black textured powder coat", "White powder coat", "Black textured powder coat", "Brown powder coat"]},
+        "Door face": {"choose": "=F", "from": ["Black powder coat", "White powder coat", "Silver powder coat", "Brown oak laminate"]},
+        "Trim": {"choose": "=F", "from": ["Black textured plastic", "White plastic", "Black textured plastic", "Black textured plastic"]},
+        "Liner": "White textured plastic",
+        "Metal": "Zinc-plated steel",
+        "Ice": "Frost"
+      }
+    },
+    {
+      "name": "ice box door",
+      "on": "ice box door pivot",
+      "at": ["=0-IX", "=CF-IY", 0.014],
+      "part": "Fridge body",
+      "settings": {
+        "Part": "Ice box door",
+        "Width": "=W",
+        "Depth": "=CD",
+        "Height": "=CH",
+        "Can dispenser": "=C",
+        "Right": "=B",
+        "First ledge": 0.225,
+        "Ledges": "=LN",
+        "Ice box height": "=IH",
+        "Ice box depth": "=ID",
+        "Frost": "=I",
+        "Dial": "=G",
+        "Seed": 5,
+        "Edge wear": "=A"
+      },
+      "materials": {
+        "Case": {"choose": "=F", "from": ["Black textured powder coat", "White powder coat", "Black textured powder coat", "Brown powder coat"]},
+        "Door face": {"choose": "=F", "from": ["Black powder coat", "White powder coat", "Silver powder coat", "Brown oak laminate"]},
+        "Trim": {"choose": "=F", "from": ["Black textured plastic", "White plastic", "Black textured plastic", "Black textured plastic"]},
+        "Liner": "White textured plastic",
+        "Metal": "Zinc-plated steel",
+        "Ice": "Frost"
+      }
+    },
+    {
+      "name": "door",
+      "on": "door pivot",
+      "at": ["=0-PX", "=CF-PY", 0.014],
+      "part": "Fridge body",
+      "settings": {
+        "Part": "Door",
+        "Width": "=W",
+        "Depth": "=CD",
+        "Height": "=CH",
+        "Can dispenser": "=C",
+        "Right": "=B",
+        "First ledge": 0.225,
+        "Ledges": "=LN",
+        "Ice box height": "=IH",
+        "Ice box depth": "=ID",
+        "Frost": "=I",
+        "Dial": "=G",
+        "Seed": 6,
+        "Edge wear": "=A"
+      },
+      "materials": {
+        "Case": {"choose": "=F", "from": ["Black textured powder coat", "White powder coat", "Black textured powder coat", "Brown powder coat"]},
+        "Door face": {"choose": "=F", "from": ["Black powder coat", "White powder coat", "Silver powder coat", "Brown oak laminate"]},
+        "Trim": {"choose": "=F", "from": ["Black textured plastic", "White plastic", "Black textured plastic", "Black textured plastic"]},
+        "Liner": "White textured plastic",
+        "Metal": "Zinc-plated steel",
+        "Ice": "Frost"
+      }
+    },
+    {
+      "name": "door seal",
+      "on": "door pivot",
+      "at": ["=0-PX", "=CF-0.01-PY", "=0.014+CH/2"],
+      "part": "Door seal",
+      "settings": {"Width": "=W-0.03", "Height": "=CH-0.03", "Thickness": 0.0085, "Seed": 7, "Dirt": "=A", "Edge wear": "=A"},
+      "materials": {"Rubber": {"choose": "=F", "from": ["Black soft plastic", "White soft plastic", "Black soft plastic", "Black soft plastic"]}}
+    },
+    {
+      "name": "shelf 1",
+      "at": [0, "=CF+0.082+(CD-0.045-0.004-0.082)/2", "=0.239+0.045*(min(K1, LN)-1)+0.0028"],
+      "part": "Wire shelf",
+      "settings": {"Width": "=IW-0.006", "Depth": "=CD-0.045-0.004-0.082", "Seed": 8, "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat"},
+      "show": "=(1 if 0<N else 0)*(0 if LN<1 else 1)"
+    },
+    {
+      "name": "shelf 2",
+      "at": [0, "=CF+0.082+(CD-0.045-0.004-0.082)/2", "=0.239+0.045*(min(max(K2, K1+1), LN)-1)+0.0028"],
+      "part": "Wire shelf",
+      "settings": {"Width": "=IW-0.006", "Depth": "=CD-0.045-0.004-0.082", "Seed": 9, "Edge wear": "=A"},
+      "materials": {"Metal": "White powder coat"},
+      "show": "=(1 if 1<N else 0)*(0 if LN<2 else 1)"
+    },
+    {
+      "name": "top hinge plate",
+      "at": ["=PX", "=PY+0.025", "=0.014+CH+0.0002"],
+      "x": [0, 1, 0],
+      "y": [-1, 0, 0],
+      "part": "Metal sheet",
+      "settings": {
+        "Length": 0.074,
+        "Width": 0.024,
+        "Edge radius": 0.0006,
+        "Seed": 20,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Zinc-plated steel"}
+    },
+    {
+      "name": "top hinge screw 1",
+      "at": ["=PX", "=CF+0.01", "=0.014+CH+0.0002+0.002"],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Flat",
+        "Size 1": 0.0085,
+        "Height 1": 0.0022,
+        "End 2": "None",
+        "Seed": 21,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Zinc-plated steel"}
+    },
+    {
+      "name": "top hinge screw 2",
+      "at": ["=PX", "=CF+0.026", "=0.014+CH+0.0002+0.002"],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Flat",
+        "Size 1": 0.0085,
+        "Height 1": 0.0022,
+        "End 2": "None",
+        "Seed": 22,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Zinc-plated steel"}
+    },
+    {
+      "name": "top hinge pin",
+      "at": ["=PX", "=PY", "=0.014+CH+0.0002+0.002"],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Flat",
+        "Size 1": 0.009,
+        "Height 1": 0.0028,
+        "End 2": "None",
+        "Seed": 23,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Zinc-plated steel"}
+    },
+    {
+      "name": "bottom hinge plate",
+      "at": ["=PX", "=PY+0.025", 0.0118],
+      "x": [0, 1, 0],
+      "y": [-1, 0, 0],
+      "part": "Metal sheet",
+      "settings": {
+        "Length": 0.074,
+        "Width": 0.024,
+        "Edge radius": 0.0006,
+        "Seed": 24,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Zinc-plated steel"}
+    },
+    {
+      "name": "left front foot",
+      "at": ["=-(W/2-0.045)", "=CF+0.075", 0.014],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Flat",
+        "Size 1": 0.03,
+        "Height 1": 0.014,
+        "End 2": "None",
+        "Seed": 30,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black soft plastic"}
+    },
+    {
+      "name": "left back foot",
+      "at": ["=-(W/2-0.045)", "=RY-0.165", 0.014],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Flat",
+        "Size 1": 0.03,
+        "Height 1": 0.014,
+        "End 2": "None",
+        "Seed": 30,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black soft plastic"}
+    },
+    {
+      "name": "right front foot",
+      "at": ["=W/2-0.045", "=CF+0.075", 0.014],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Flat",
+        "Size 1": 0.03,
+        "Height 1": 0.014,
+        "End 2": "None",
+        "Seed": 30,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black soft plastic"}
+    },
+    {
+      "name": "right back foot",
+      "at": ["=W/2-0.045", "=RY-0.165", 0.014],
+      "x": [1, 0, 0],
+      "y": [0, -1, 0],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Flat",
+        "Size 1": 0.03,
+        "Height 1": 0.014,
+        "End 2": "None",
+        "Seed": 30,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black soft plastic"}
+    },
+    {
+      "name": "compressor plate",
+      "at": [0, "=RY-0.075", 0.0144],
+      "part": "Metal sheet",
+      "settings": {
+        "Length": "=W-0.013",
+        "Width": 0.146,
+        "Thickness": 0.0016,
+        "Seed": 33,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black powder coat"}
+    },
+    {
+      "name": "compressor",
+      "at": [0.02, "=RY-0.072", 0.016],
+      "part": "Compressor",
+      "settings": {"Width": 0.15, "Depth": 0.115, "Height": 0.132, "Pipes": 0.102, "Seed": 34, "Dust": "=0.4+A*0.6", "Edge wear": "=A"},
+      "materials": {"Case": "Black powder coat", "Rubber": "Black soft plastic", "Plastic": "Black textured plastic", "Pipe": "Zinc-plated steel"}
+    },
+    {
+      "name": "coil",
+      "at": [0, "=RY+0.0165", "=0.196+(CH-0.16-0.04)/2"],
+      "part": "Wire shelf",
+      "settings": {
+        "Shape": "Coil",
+        "Width": "=W-0.05",
+        "Depth": "=CH-0.16-0.04",
+        "Wire width": 0.0015,
+        "Frame width": 0.0048,
+        "Spacing": 0.012,
+        "Seed": 35,
+        "Edge wear": "=A"
+      },
+      "materials": {"Metal": "Black powder coat"},
+      "show": "=J"
+    },
+    {
+      "name": "coil pipe, top",
+      "at": ["=-(W/2-0.0268)", "=RY+0.007", "=0.196+(CH-0.16-0.04)/2+(CH-0.16-0.04)/2-0.0024"],
+      "x": [0, -1, 0],
+      "y": [1, 0, 0],
+      "part": "Metal bar",
+      "settings": {
+        "Shape": "Straight",
+        "Length": 0.024,
+        "Bar width": 0.0048,
+        "End 1": "Cut",
+        "End 2": "Cut",
+        "Seed": 36,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black powder coat"},
+      "show": "=J"
+    },
+    {
+      "name": "coil pipe, bottom",
+      "at": [
+        "=(W/2-0.0268)*(1 if floor((CH-0.16-0.04-0.0048)/0.05+0.5)/2-floor(floor((CH-0.16-0.04-0.0048)/0.05+0.5)/2-0.25+0.5)<0.25 else -1)",
+        "=RY+0.007",
+        "=0.196+(CH-0.16-0.04)/2-(CH-0.16-0.04)/2+0.0024"
+      ],
+      "x": [0, -1, 0],
+      "y": [1, 0, 0],
+      "part": "Metal bar",
+      "settings": {
+        "Shape": "Straight",
+        "Length": 0.024,
+        "Bar width": 0.0048,
+        "End 1": "Cut",
+        "End 2": "Cut",
+        "Seed": 36,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black powder coat"},
+      "show": "=J"
+    },
+    {
+      "name": "coil holder, left low",
+      "at": ["=-(W/2-0.11)", "=RY+0.0008", "=0.196+(CH-0.16-0.04)/2+(CH-0.16-0.04)*-0.38"],
+      "x": [1, 0, 0],
+      "y": [0, 0, -1],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Flat",
+        "Height 1": 0.0112,
+        "End 2": "None",
+        "Seed": 37,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black textured plastic"},
+      "show": "=J"
+    },
+    {
+      "name": "coil holder, left high",
+      "at": ["=-(W/2-0.11)", "=RY+0.0008", "=0.196+(CH-0.16-0.04)/2+(CH-0.16-0.04)*0.38"],
+      "x": [1, 0, 0],
+      "y": [0, 0, -1],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Flat",
+        "Height 1": 0.0112,
+        "End 2": "None",
+        "Seed": 37,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black textured plastic"},
+      "show": "=J"
+    },
+    {
+      "name": "coil holder, right low",
+      "at": ["=W/2-0.11", "=RY+0.0008", "=0.196+(CH-0.16-0.04)/2+(CH-0.16-0.04)*-0.38"],
+      "x": [1, 0, 0],
+      "y": [0, 0, -1],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Flat",
+        "Height 1": 0.0112,
+        "End 2": "None",
+        "Seed": 37,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black textured plastic"},
+      "show": "=J"
+    },
+    {
+      "name": "coil holder, right high",
+      "at": ["=W/2-0.11", "=RY+0.0008", "=0.196+(CH-0.16-0.04)/2+(CH-0.16-0.04)*0.38"],
+      "x": [1, 0, 0],
+      "y": [0, 0, -1],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Flat",
+        "Height 1": 0.0112,
+        "End 2": "None",
+        "Seed": 37,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black textured plastic"},
+      "show": "=J"
+    },
+    {
+      "name": "cord collar",
+      "at": ["=W/2-0.04", "=RY+0.0002", 0.184],
+      "x": [1, 0, 0],
+      "y": [0, 0, -1],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": 0.01,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Flat",
+        "Size 1": 0.013,
+        "Height 1": 0.012,
+        "End 2": "None",
+        "Seed": 39,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Edge wear": "=A",
+        "Pitting": 0
+      },
+      "materials": {"Metal": "Black textured plastic"},
+      "show": "=0 if E<1 else 1"
+    },
+    {
+      "name": "power cord on the floor",
+      "at": ["=W/2-0.04", "=RY+0.008", 0.184],
+      "part": "Power cord",
+      "settings": {"Route": "Floor", "Drop": 0.184, "Reach": "=M", "Wall": "=V-0.008", "Socket height": "=U", "Seed": 40, "Edge wear": "=A"},
+      "materials": {"Cover": "Black soft plastic", "Metal": "Zinc-plated steel"},
+      "show": "=1 if abs(E-1)<0.5 else 0"
+    },
+    {
+      "name": "power cord to a socket",
+      "at": ["=W/2-0.04", "=RY+0.008", 0.184],
+      "part": "Power cord",
+      "settings": {"Route": "Socket", "Drop": 0.184, "Reach": "=M", "Wall": "=V-0.008", "Socket height": "=U", "Seed": 40, "Edge wear": "=A"},
+      "materials": {"Cover": "Black soft plastic", "Metal": "Zinc-plated steel"},
+      "show": "=1 if abs(E-2)<0.5 else 0"
+    }
+  ],
+  "ready_made": [
+    {"name": "Mini fridge"},
+    {"name": "Mini fridge open", "settings": {"Door open": 1.9547687622336491, "Ice box door open": 1.3089969389957472}},
+    {"name": "Mini fridge white", "settings": {"Colour": 1, "Hinge side": 1, "Can dispenser": 0}},
+    {"name": "Mini fridge silver", "settings": {"Colour": 2}},
+    {"name": "Mini fridge woodgrain", "settings": {"Colour": 3, "Wear": 0.5}},
+    {
+      "name": "Mini fridge cube",
+      "settings": {"Width": 0.4445, "Depth": 0.4826, "Height": 0.495, "Can dispenser": 0, "Shelves": 1, "Coil on the back": 0}
+    }
+  ]
+}

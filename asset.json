@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.4.0/asset.schema.json",
   "schema": 1,
   "name": "mini-fridge",
   "title": "Mini fridge",
   "description": "An adjustable mini-fridge for Blender, of the kind found in college rooms, with doors that open, an ice box that frosts up, and a full back.",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/mini-fridge",
@@ -28,6 +28,7 @@
       "StoryUniverseStudio/zinc-plated-steel": "1.0.0"
     },
     "build": {
+      "StoryUniverseStudio/asset-format": "1.4.0",
       "StoryUniverseStudio/compressor": "1.0.0",
       "StoryUniverseStudio/door-seal": "1.0.0",
       "StoryUniverseStudio/fridge-body": "1.0.0",
@@ -43,6 +44,7 @@
       "StoryUniverseStudio/zinc-plated-steel": "1.0.0"
     }
   },
+  "recipes": ["Mini fridge.json"],
   "interface": {
     "offers": [
       {
@@ -139,74 +141,6 @@
           },
           {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
         ]
-      }
-    ],
-    "ready_made": [
-      {"file": "Mini fridge - Hero.blend", "level": "Hero", "items": [{"name": "Mini fridge", "size": [0.9776, 0.5534, 0.646]}]},
-      {"file": "Mini fridge - Standard.blend", "level": "Standard", "items": [{"name": "Mini fridge", "size": [0.9776, 0.5535, 0.646]}]},
-      {"file": "Mini fridge cube - Hero.blend", "level": "Hero", "items": [{"name": "Mini fridge cube", "size": [0.9491, 0.564, 0.5]}]},
-      {"file": "Mini fridge open - Hero.blend", "level": "Hero", "items": [{"name": "Mini fridge open", "size": [1.1528, 0.9691, 0.646]}]},
-      {"file": "Mini fridge - Background.blend", "level": "Background", "items": [{"name": "Mini fridge", "size": [0.9784, 0.5536, 0.646]}]},
-      {"file": "Mini fridge white - Hero.blend", "level": "Hero", "items": [{"name": "Mini fridge white", "size": [0.9776, 0.5534, 0.646]}]},
-      {
-        "file": "Mini fridge silver - Hero.blend",
-        "level": "Hero",
-        "items": [{"name": "Mini fridge silver", "size": [0.9776, 0.5534, 0.646]}]
-      },
-      {
-        "file": "Mini fridge cube - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Mini fridge cube", "size": [0.9491, 0.5641, 0.5]}]
-      },
-      {
-        "file": "Mini fridge open - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Mini fridge open", "size": [1.1529, 0.9692, 0.646]}]
-      },
-      {
-        "file": "Mini fridge white - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Mini fridge white", "size": [0.9776, 0.5535, 0.646]}]
-      },
-      {
-        "file": "Mini fridge woodgrain - Hero.blend",
-        "level": "Hero",
-        "items": [{"name": "Mini fridge woodgrain", "size": [0.9776, 0.5534, 0.646]}]
-      },
-      {
-        "file": "Mini fridge cube - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Mini fridge cube", "size": [0.9499, 0.5642, 0.5]}]
-      },
-      {
-        "file": "Mini fridge open - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Mini fridge open", "size": [1.1547, 0.9702, 0.646]}]
-      },
-      {
-        "file": "Mini fridge silver - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Mini fridge silver", "size": [0.9776, 0.5535, 0.646]}]
-      },
-      {
-        "file": "Mini fridge white - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Mini fridge white", "size": [0.9784, 0.5536, 0.646]}]
-      },
-      {
-        "file": "Mini fridge silver - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Mini fridge silver", "size": [0.9784, 0.5536, 0.646]}]
-      },
-      {
-        "file": "Mini fridge woodgrain - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Mini fridge woodgrain", "size": [0.9776, 0.5535, 0.646]}]
-      },
-      {
-        "file": "Mini fridge woodgrain - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Mini fridge woodgrain", "size": [0.9784, 0.5536, 0.646]}]
       }
     ]
   }

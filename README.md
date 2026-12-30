@@ -8,7 +8,7 @@ An adjustable mini-fridge for Blender, of the kind found in college rooms, with 
 - **Adjustable:** size, hinge side, colour, shelves, can dispenser, frost, cord and wear
 - **Complete from behind:** compressor, coil, pipes and power cord
 - **Every piece is separate:** cabinet, doors, seal, shelves, drip tray, cold control, hinges, feet, compressor, coil and cord
-- **Three detail levels:** for 4K close-ups, normal shots and backgrounds
+- **Three detail levels:** for 4K close-ups, normal shots and backgrounds, built when you need them
 - **CC0:** free for anything, with no credit needed
 
 ## Quick start
@@ -21,18 +21,9 @@ git clone https://github.com/StoryUniverseStudio/mini-fridge
 python3 asset-format/asset_tool.py fetch mini-fridge
 ```
 
-Then append the collection with the fridge's name from the file you need. Each fridge has Hero, Standard and Background files, such as `Mini fridge open - Standard.blend`.
+Then link or append the **Mini fridge** collection from `Mini fridge.blend`. It has no scripts inside.
 
-| Fridge | What's different | Faces: Hero, Standard, Background |
-|---|---|---|
-| Mini fridge | Black, closed | 395,000, 44,000, 4,000 |
-| Mini fridge open | Both doors open | 395,000, 44,000, 4,000 |
-| Mini fridge white | Hinged on the right, plain door racks | 393,000, 44,000, 4,000 |
-| Mini fridge silver | Black with a silver door | 395,000, 44,000, 4,000 |
-| Mini fridge woodgrain | Brown with a woodgrain door, more worn | 395,000, 44,000, 4,000 |
-| Mini fridge cube | Smaller, with one shelf and a flat back | 334,000, 37,000, 2,500 |
-
-They're 47 cm wide, 50 cm deep and 64 cm high (18⅝ × 19⅝ × 25¼ in). The cube is 44 × 48 × 50 cm (17½ × 19 × 19½ in). Move or turn one with its **Mini fridge** empty, which is at floor level. Made and tested in Blender 5.3. Older versions haven't been tested.
+It's 47 cm wide, 50 cm deep and 64 cm high (18⅝ × 19⅝ × 25¼ in). Move or turn it with the **Mini fridge** empty, which is at floor level. Made and tested in Blender 5.3. Older versions haven't been tested.
 
 ![White, silver, black, woodgrain and cube fridges](images/kinds.jpg)
 
@@ -94,11 +85,29 @@ It's a common type of American mini-fridge from the 2000s. The outside sizes fol
 
 ## Rebuilding it
 
-`python3 asset-format/asset_tool.py fetch mini-fridge --build` gets everything needed. Then, from this folder, run:
+You only need this if you change the design. The fridge is described in one file, `Mini fridge.json`, which lists its settings, its parts and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from it:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch mini-fridge --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "mini-fridge/Mini fridge.json" --make adjustable
 ```
+
+## Ready-made versions
+
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Mini fridge open:Standard"`, or leave out `--make` to build everything.
+
+| Fridge | What's different | Faces: Hero, Standard, Background |
+|---|---|---|
+| Mini fridge | Black, closed | 395,000, 44,000, 4,000 |
+| Mini fridge open | Both doors open | 395,000, 44,000, 4,000 |
+| Mini fridge white | Hinged on the right, plain door racks | 393,000, 44,000, 4,000 |
+| Mini fridge silver | Black with a silver door | 395,000, 44,000, 4,000 |
+| Mini fridge woodgrain | Brown with a woodgrain door, more worn | 395,000, 44,000, 4,000 |
+| Mini fridge cube | Smaller, with one shelf and a flat back | 334,000, 37,000, 2,500 |
+
+The cube is 44 × 48 × 50 cm (17½ × 19 × 19½ in). The others are all the standard size.
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.4.0/RECIPES.md).
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -112,7 +121,7 @@ None. Nothing here uses any image files.
 
 This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, rendered the previews and wrote this readme.
+- **What the AI did:** wrote the recipe, the parts and the program that builds it, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
 
 ## Licence
@@ -121,5 +130,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.0:** now built from a recipe, `Mini fridge.json`, instead of its own scripts. The ready-made files are no longer stored here, because the recipe can build them. The adjustable fridge looks and works the same. The old files and scripts are in version 1.1.0
 - **1.1.0:** links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
 - **1.0.0:** first version
