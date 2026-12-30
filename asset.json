@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "mini-fridge",
+  "title": "Mini fridge",
+  "description": "An adjustable mini-fridge for Blender, of the kind found in college rooms, with doors that open, an ice box that frosts up, and a full back.",
+  "version": "1.0.0",
+  "type": "assembly",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/mini-fridge",
+  "tags": [
+    "2000s",
+    "appliance",
+    "bedroom",
+    "college",
+    "dorm",
+    "fridge",
+    "kitchen",
+    "modern",
+    "refrigerator"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/frost": "1.0.0",
+      "StoryUniverseStudio/laminate": "1.0.0",
+      "StoryUniverseStudio/plastic": "1.0.0",
+      "StoryUniverseStudio/powder-coat": "1.1.0",
+      "StoryUniverseStudio/zinc-plated-steel": "1.0.0"
+    },
+    "build": {
+      "StoryUniverseStudio/compressor": "1.0.0",
+      "StoryUniverseStudio/door-seal": "1.0.0",
+      "StoryUniverseStudio/fridge-body": "1.0.0",
+      "StoryUniverseStudio/frost": "1.0.0",
+      "StoryUniverseStudio/laminate": "1.0.0",
+      "StoryUniverseStudio/metal-bar": "1.0.2",
+      "StoryUniverseStudio/metal-fastener": "1.0.3",
+      "StoryUniverseStudio/metal-sheet": "1.2.2",
+      "StoryUniverseStudio/plastic": "1.0.0",
+      "StoryUniverseStudio/powder-coat": "1.1.0",
+      "StoryUniverseStudio/power-cord": "1.0.0",
+      "StoryUniverseStudio/wire-shelf": "1.0.0",
+      "StoryUniverseStudio/zinc-plated-steel": "1.0.0"
+    }
+  }
+}
