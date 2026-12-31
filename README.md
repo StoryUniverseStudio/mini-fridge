@@ -130,6 +130,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.2.0:** the dial can now turn in ready-made versions. In the adjustable file, it looks and works the same as before
 - **2.1.0:** the recipe says where each part comes from. The tooltip of a setting with a fixed set of choices now lists them. Ready-made versions built from it record how far each moving part can go. It looks and works the same as before
 - **2.0.0:** now built from a recipe, `Mini fridge.json`, instead of its own scripts. The ready-made files are no longer stored here, because the recipe can build them. The adjustable fridge looks and works the same. The old files and scripts are in version 1.1.0
 - **1.1.0:** links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before

@@ -27,7 +27,7 @@
     {"name": "Wall", "as": "V", "default": 0.09, "min": 0.07, "max": 0.6, "unit": "m", "about": "From the back of the cabinet to the wall"},
     {"name": "Socket height", "as": "U", "default": 0.35, "min": 0.2, "max": 1.2, "unit": "m"},
     {"name": "Frost", "as": "I", "default": 0.6, "min": 0, "max": 1, "unit": "share", "about": "On the ice box"},
-    {"name": "Cold control", "as": "G", "default": 0.6, "min": 0, "max": 1, "unit": "share"},
+    {"name": "Cold control", "as": "G", "default": 0.6, "min": 0, "max": 1, "unit": "share", "motion": true},
     {"name": "Colour", "as": "F", "default": 0, "min": 0, "max": 3, "choices": [{"value": 0, "name": "Black"}, {"value": 1, "name": "White"}, {"value": 2, "name": "Black with a silver door"}, {"value": 3, "name": "Brown with a woodgrain door"}]},
     {"name": "Wear", "as": "A", "default": 0.3, "min": 0, "max": 1, "unit": "share", "about": "Knocks and rubbed edges"}
   ],
@@ -90,7 +90,8 @@
   },
   "places": [
     {"name": "door pivot", "at": ["=PX", "=PY", 0], "turn": [0, 0, "=Q*HS"]},
-    {"name": "ice box door pivot", "at": ["=IX", "=IY", 0], "turn": [0, 0, "=IA*HS"]}
+    {"name": "ice box door pivot", "at": ["=IX", "=IY", 0], "turn": [0, 0, "=IA*HS"]},
+    {"name": "dial pivot", "at": ["=(0.0804-W/2)*HS", "=CF+0.146", "=CH-IH-0.104"], "turn": ["=4.6*(G-0.5)", 0, 0]}
   ],
   "pieces": [
     {
@@ -108,7 +109,6 @@
         "Ice box height": "=IH",
         "Ice box depth": "=ID",
         "Frost": "=I",
-        "Dial": "=G",
         "Edge wear": "=A"
       },
       "materials": {
@@ -136,7 +136,6 @@
         "Ice box height": "=IH",
         "Ice box depth": "=ID",
         "Frost": "=I",
-        "Dial": "=G",
         "Seed": 2,
         "Edge wear": "=A"
       },
@@ -165,7 +164,6 @@
         "Ice box height": "=IH",
         "Ice box depth": "=ID",
         "Frost": "=I",
-        "Dial": "=G",
         "Seed": 3,
         "Edge wear": "=A"
       },
@@ -180,6 +178,7 @@
     },
     {
       "name": "cold control",
+      "splits": {"setting": "Dial", "on": "dial pivot", "name": "dial"},
       "at": [0, "=CF", 0.014],
       "part": "Fridge body",
       "settings": {
@@ -224,7 +223,6 @@
         "Ice box height": "=IH",
         "Ice box depth": "=ID",
         "Frost": "=I",
-        "Dial": "=G",
         "Seed": 5,
         "Edge wear": "=A"
       },
@@ -254,7 +252,6 @@
         "Ice box height": "=IH",
         "Ice box depth": "=ID",
         "Frost": "=I",
-        "Dial": "=G",
         "Seed": 6,
         "Edge wear": "=A"
       },
